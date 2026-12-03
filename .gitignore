@@ -11,6 +11,4 @@ __pycache__/
 
 # Shared, portable VS Code workspace configuration
 .vscode/*
-!.vscode/launch.json
-!.vscode/settings.json
 vscode/

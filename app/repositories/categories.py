@@ -10,11 +10,11 @@ class CategoriesRepository:
     def get_all_categories(self) -> list[CategoriesORM]:
         return self.db.scalars(select(CategoriesORM)).all()
     
-    def get_category_by_id(self, category_id: str) -> CategoriesORM:
+    def get_category_by_id(self, category_id: str) -> CategoriesORM | None:
         return self.db.get(CategoriesORM, category_id)
     
     def create_category(self, name: str) -> CategoriesORM:
-        new_category = CategoriesORM(name = name, completed=False)
+        new_category = CategoriesORM(name=name, completed=False)
         self.db.add(new_category)
         return new_category
     

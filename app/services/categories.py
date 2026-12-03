@@ -36,8 +36,6 @@ class CategoriesService:
             raise CategoriesNotFound("Category not found")
         if categories_update.name is not None:
             category_for_update.name = categories_update.name
-        if categories_update.completed is not None:
-            category_for_update.completed = categories_update.completed
         self.db.commit()
         return CategoriesSchema.model_validate(category_for_update)
         
